@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mooring Line Length Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; padding: 20px; }
+    .calculator {
+      max-width: 420px; background: white; border: 1px solid #ddd;
+      border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    h2 { margin-top: 0; font-size: 20px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #ccc;
+      border-radius: 6px; font-size: 15px; box-sizing: border-box;
+    }
+    .result {
+      margin-top: 18px; padding: 14px; background: #fff3e6;
+      border: 1px solid #ffb366; border-radius: 8px; font-size: 18px; font-weight: bold;
+    }
+    .formula { margin-top: 14px; font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Mooring Line Length Calculator</h2>
+
+    <label for="depth">Depth d (m)</label>
+    <input type="number" id="depth" value="50" step="0.1" oninput="calculateL10()" />
+
+    <label for="scope">Scope L/d</label>
+    <select id="scope" onchange="calculateL10()">
+      <option value="1.5">1.5</option>
+      <option value="1.8">1.8</option>
+    </select>
+
+    <label for="l7">Component 7 - Smart Cable Length L7 (m)</label>
+    <input type="number" id="l7" value="20" step="0.1" oninput="calculateL10()" />
+
+    <label for="l12">Component 12 - Chain Length L12 (m)</label>
+    <input type="number" id="l12" value="10" step="0.1" oninput="calculateL10()" />
+
+    <div class="result">
+      Required Component 10 Length: <span id="l10">44.0</span> m
+    </div>
+
+    <div class="formula">
+      Formula: L10 = (Scope x Depth) - 1 - L7 - L12<br>
+      Component 4 is fixed at 1 m.
+    </div>
+  </div>
+
+  <script>
+    function calculateL10() {
+      const depth = parseFloat(document.getElementById("depth").value) || 0;
+      const scope = parseFloat(document.getElementById("scope").value) || 0;
+      const l7 = parseFloat(document.getElementById("l7").value) || 0;
+      const l12 = parseFloat(document.getElementById("l12").value) || 0;
+      const l4 = 1;
+      const l10 = (scope * depth) - l4 - l7 - l12;
+      document.getElementById("l10").textContent = l10.toFixed(1);
+    }
+    calculateL10();
+  </script>
+</body>
+</html>
